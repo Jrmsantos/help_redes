@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de Configuração por Interface v5.9 (Masquerade Corrigido Borda)</title>
+    <style>
+        :root {
+            --primary: #007bff;
+            --primary-dark: #0056b3;
+            --secondary: #6c757d;
+            --success: #28a745;
+            --danger: #dc3545;
+            --warning: #ffc107;
+            --info: #17a2b8;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --white: #ffffff;
+            --gray-light: #e9ecef;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--dark);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            background: var(--white);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--info));
+        }
+        
+        h1 {
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: 10px;
+            font-weight: 700;
+            font-size: 28px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        h1::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+        
+        h2 {
+            color: var(--primary);
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 10px;
+            margin-top: 30px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+        }
+        
+        h2::before {
+            content: '';
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: var(--primary);
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+        
+        .section {
+            margin-bottom: 25px;
+            border: 1px solid var(--gray-light);
+            padding: 20px;
+            border-radius: var(--border-radius);
+            background-color: var(--light);
+            transition: var(--transition);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        
+        .section:hover {
+            box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+        }
+        
+        .input-group {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .input-group label {
+            flex: 1;
+            margin-right: 10px;
+            font-weight: 600;
+            min-width: 250px;
+            color: var(--dark);
+        }
+        
+        .input-group input, .input-group select {
+            flex: 2;
+            padding: 12px 15px;
+            border: 1px solid #ced4da;
+            border-radius: var(--border-radius);
+            font-size: 15px;
+            transition: var(--transition);
+            min-width: 200px;
+        }
+        
+        .input-group input:focus, .input-group select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+            outline: none;
+        }
+        
+        .router-table-container {
+            margin-top: 15px;
+        }
+        
+        .router-config-group {
+            margin-bottom: 30px;
+            padding: 15px;
+            border: 1px dashed var(--primary);
+            border-radius: var(--border-radius);
+            background-color: rgba(0, 123, 255, 0.03);
+            position: relative;
+        }
+        
+        .router-config-group h3 {
+            margin-top: 0;
+            color: var(--primary);
+            padding: 8px 15px;
+            background: rgba(0, 123, 255, 0.1);
+            border-radius: var(--border-radius);
+            display: inline-block;
+            font-weight: 600;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+        }
+        
+        th, td {
+            border: 1px solid #dee2e6;
+            padding: 12px;
+            text-align: left;
+            font-size: 14px;
+        }
+        
+        th {
+            background: linear-gradient(to bottom, var(--primary), var(--primary-dark));
+            color: white;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 13px;
+            letter-spacing: 0.5px;
+        }
+        
+        tr:nth-child(even) {
+            background-color: rgba(0, 0, 0, 0.02);
+        }
+        
+        tr:hover {
+            background-color: rgba(0, 123, 255, 0.05);
+        }
+        
+        .btn-add, .btn-remove {
+            padding: 8px 15px;
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-size: 13px;
+            margin-top: 5px;
+            transition: var(--transition);
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .btn-add {
+            background: linear-gradient(to bottom, var(--success), #218838);
+            color: white;
+            margin-right: 10px;
+        }
+        
+        .btn-add:hover {
+            background: linear-gradient(to bottom, #218838, #1e7e34);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(40, 167, 69, 0.3);
+        }
+        
+        .btn-remove {
+            background: linear-gradient(to bottom, var(--danger), #c82333);
+            color: white;
+        }
+        
+        .btn-remove:hover {
+            background: linear-gradient(to bottom, #c82333, #bd2130);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(220, 53, 69, 0.3);
+        }
+        
+        .btn-primary {
+            padding: 12px 25px;
+            background: linear-gradient(to bottom, var(--primary), var(--primary-dark));
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: var(--transition);
+            display: block;
+            margin: 30px auto 0;
+            box-shadow: 0 4px 6px rgba(0, 123, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(to bottom, var(--primary-dark), #004085);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 123, 255, 0.3);
+        }
+        
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+        
+        .btn-copy {
+            padding: 8px 20px;
+            background: linear-gradient(to bottom, var(--warning), #e0a800);
+            color: #333;
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .btn-copy:hover {
+            background: linear-gradient(to bottom, #e0a800, #d39e00);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(255, 193, 7, 0.3);
+        }
+        
+        pre {
+            background-color: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: var(--border-radius);
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            line-height: 1.5;
+            border-left: 4px solid var(--primary);
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.5);
+        }
+        
+        .note {
+            background-color: #d1ecf1;
+            border-left: 5px solid var(--info);
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: var(--border-radius);
+            color: #0c5460;
+            font-size: 15px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        
+        .device-config {
+            margin-bottom: 30px;
+            border: 1px solid var(--gray-light);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .device-config h3 {
+            background: linear-gradient(to right, var(--primary), var(--info));
+            color: white;
+            margin: 0;
+            padding: 15px 20px;
+            font-weight: 600;
+        }
+        
+        .config-output {
+            margin-top: 30px;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 4px 8px;
+            font-size: 12px;
+            font-weight: 700;
+            line-height: 1;
+            text-align: center;
+            white-space: nowrap;
+            vertical-align: baseline;
+            border-radius: 4px;
+            background-color: var(--primary);
+            color: white;
+            margin-left: 10px;
+        }
+        
+        .status-indicator {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+        
+        .status-active {
+            background-color: var(--success);
+        }
+        
+        .status-inactive {
+            background-color: var(--secondary);
+        }
+        
+        @media (max-width: 768px) {
+            .input-group {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .input-group label {
+                margin-bottom: 8px;
+                min-width: auto;
+            }
+            
+            .input-group input, .input-group select {
+                width: 100%;
+                min-width: auto;
+            }
+            
+            table {
+                display: block;
+                overflow-x: auto;
+            }
+            
+            .container {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Gerador de Configuração por Interface v5.9 <span class="badge">Masquerade Corrigido Borda</span></h1>
+    
+
+    <h2><span class="status-indicator status-active"></span>Configurações Globais</h2>
+    <div class="section">
+        <div class="input-group">
+            <label for="protocolo">Protocolo de Roteamento:</label>
+            <select id="protocolo">
+                <option value="static">Estático / Rota Default</option>
+                <option value="ospf">OSPF (Roteamento Dinâmico)</option>
+            </select>
+        </div>
+        <div class="input-group">
+            <label for="router_ids">IDs dos Roteadores (separados por vírgula):</label>
+            <input type="text" id="router_ids" value="RB-01, RB-02, RB-03" onchange="popularTabelas()">
+        </div>
+        <div class="input-group">
+            <label for="switch_router_ports">Portas do Switch ligadas aos Roteadores (TRUNK):</label>
+            <input type="text" id="switch_router_ports" value="Gi0/0, Gi0/1">
+        </div>
+        <div class="input-group">
+            <label for="switch_lan_ports">Portas do Switch ligadas às LANs (ACCESS/PCs):</label>
+            <input type="text" id="switch_lan_ports" value="Gi0/2, Gi0/3">
+        </div>
+        <p class="note">O campo "Interface Base" deve ser a porta física (ex: ether2). O nome da VLAN gerado será <code>InterfaceBase.VLAN_ID</code>.</p>
+    </div>
+    
+    <h2><span class="status-indicator status-active"></span>Definição de Interfaces (Tabelas)</h2>
+    <div class="section router-table-container" id="router-tables-container">
+        </div>
+    
+    <button class="btn-primary" onclick="gerarConfiguracao()">Gerar Configuração</button>
+
+    <div id="output" class="config-output">
+        </div>
+</div>
+
+<script>
+    // =======================================================================
+    // FUNÇÕES AUXILIARES DE IP 
+    // =======================================================================
+
+    function getMask(ipCidr) {
+        return ipCidr.includes('/') ? ipCidr.split('/')[1] : '32';
+    }
+    
+    function getNetworkAddress(ipCidr) {
+        const [ip, mask] = ipCidr.split('/');
+        if (!mask) return ip; 
+        
+        const ipParts = ip.split('.').map(Number);
+        const maskNumber = Number(mask);
+        
+        let networkParts = [0, 0, 0, 0];
+        let binaryMask = '';
+        for (let i = 0; i < 32; i++) {
+            binaryMask += (i < maskNumber) ? '1' : '0';
+        }
+        
+        let ipBinary = ipParts.map(p => p.toString(2).padStart(8, '0')).join('');
+        let networkBinary = '';
+        for (let i = 0; i < 32; i++) {
+            networkBinary += (ipBinary[i] === '1' && binaryMask[i] === '1') ? '1' : '0';
+        }
+
+        for (let i = 0; i < 4; i++) {
+            networkParts[i] = parseInt(networkBinary.substring(i * 8, (i + 1) * 8), 2);
+        }
+
+        return networkParts.join('.');
+    }
+
+    function getIp(network, offset) {
+        const ipPart = network.split('/')[0];
+        const parts = ipPart.split('.');
+        const octet4 = parseInt(parts[3], 10);
+        
+        return `${parts[0]}.${parts[1]}.${parts[2]}.${octet4 + offset}`;
+    }
+
+    // =======================================================================
+    // FUNÇÕES DE UI E POPULAMENTO
+    // =======================================================================
+    
+    const routerTablesContainer = document.getElementById('router-tables-container');
+    const routerIdsInput = document.getElementById('router_ids');
+    let routerDataCache = {}; 
+
+    function popularTabelas(useSampleData = true) {
+        const routerIds = routerIdsInput.value.split(',').map(id => id.trim()).filter(id => id !== '');
+        
+        // 1. Salvar dados atuais no cache antes de limpar
+        if (routerTablesContainer.innerHTML !== '') {
+            routerIds.forEach(id => {
+                const rows = document.querySelectorAll(`#table-${id} tbody tr`);
+                if (rows.length > 0) {
+                     routerDataCache[id] = [];
+                     rows.forEach(row => {
+                        // Verifica se os elementos existem antes de tentar acessar .value/.checked
+                        const rowType = row.querySelector('.row-type');
+                        const interfaceBase = row.querySelector('.row-interface-base');
+                        const ipNetwork = row.querySelector('.row-ip-network');
+                        const vlan = row.querySelector('.row-vlan');
+                        const neighbor = row.querySelector('.row-neighbor');
+                        const dhcpCheckbox = row.querySelector('.row-dhcp');
+                        
+                        routerDataCache[id].push({
+                            tipo: rowType ? rowType.value : 'LINK',
+                            interfaceName: interfaceBase ? interfaceBase.value.trim() : 'etherX',
+                            ipNetwork: ipNetwork ? ipNetwork.value.trim() : '10.0.0.1/30',
+                            vlan: vlan ? parseInt(vlan.value) : 0,
+                            neighbor: neighbor ? neighbor.value.trim() : '',
+                            dhcp: dhcpCheckbox ? dhcpCheckbox.checked : false
+                        });
+                    });
+                }
+            });
+        }
+        
+        // 2. Limpar e recriar
+        routerTablesContainer.innerHTML = ''; 
+
+        routerIds.forEach(id => {
+            const tableGroup = document.createElement('div');
+            tableGroup.className = 'router-config-group';
+            tableGroup.innerHTML = `
+                <h3>${id} - Configuração de Interfaces</h3>
+                <table id="table-${id}">
+                    <thead>
+                        <tr>
+                            <th>Tipo</th>
+                            <th>Interface Base</th>
+                            <th>IP/Rede</th>
+                            <th>VLAN ID (0=Física)</th>
+                            <th>DHCP? (Wizard)</th>
+                            <th>Vizinho (se Link)</th>
+                            <th>Ação</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        </tbody>
+                </table>
+                <button class="btn-add" onclick="adicionarLinha('${id}', event)">Adicionar Interface</button>
+            `;
+            routerTablesContainer.appendChild(tableGroup);
+
+            // 3. Popular com cache ou dados de exemplo
+            const cachedData = routerDataCache[id];
+
+            if (cachedData && cachedData.length > 0) {
+                cachedData.forEach(data => {
+                    adicionarLinha(id, null, data.tipo, data.interfaceName, data.ipNetwork, data.vlan, data.neighbor, data.dhcp);
+                });
+            } else if (useSampleData) {
+                // Dados de exemplo ajustados
+                if (id === 'RB-01') {
+                    adicionarLinha(id, null, 'UPLINK', 'ether1', '192.168.104.146/24', 0, '192.168.104.254', false);
+                    adicionarLinha(id, null, 'LINK', 'ether2', '10.10.15.29/30', 1100, 'RB-02', false); 
+                    // Removida LAN padrão para refletir o cenário de interligação
+                } else if (id === 'RB-02') {
+                    adicionarLinha(id, null, 'LINK', 'ether1', '10.10.15.30/30', 1100, 'RB-01', false); 
+                    adicionarLinha(id, null, 'LAN', 'ether2', '172.16.1.1/24', 0, 'PC3/4', true);
+                } else if (id === 'RB-03') {
+                    adicionarLinha(id, null, 'LINK', 'ether1', '10.10.1.2/30', 10, 'RB-02', false);
+                    adicionarLinha(id, null, 'LAN', 'ether2', '192.168.1.1/24', 0, 'PC2', true);
+                } else {
+                    adicionarLinha(id, null, 'LINK', 'ether1', '10.X.Y.Z/30', 0, 'Vizinho', false);
+                }
+            }
+        });
+    }
+
+    function adicionarLinha(routerId, event, tipo = 'LINK', interfaceName = 'etherX', ipNetwork = '10.10.X.1/30', vlan = 0, neighbor = '', dhcp = false) {
+        if (event) event.preventDefault();
+        const tableBody = document.querySelector(`#table-${routerId} tbody`);
+        const newRow = tableBody.insertRow();
+        
+        const isLan = tipo === 'LAN';
+        const dhcpChecked = dhcp && isLan ? 'checked' : '';
+        const dhcpStyle = isLan ? '' : 'style="opacity: 0.5; pointer-events: none;"';
+
+        newRow.innerHTML = `
+            <td>
+                <select class="row-type" onchange="toggleDhcp(this)">
+                    <option value="LINK" ${tipo === 'LINK' ? 'selected' : ''}>Link Roteador</option>
+                    <option value="LAN" ${tipo === 'LAN' ? 'selected' : ''}>Rede Local (LAN)</option>
+                    <option value="UPLINK" ${tipo === 'UPLINK' ? 'selected' : ''}>UPLINK/WAN</option>
+                </select>
+            </td>
+            <td><input type="text" class="row-interface-base" value="${interfaceName}"></td>
+            <td><input type="text" class="row-ip-network" value="${ipNetwork}"></td>
+            <td><input type="number" class="row-vlan" value="${vlan}" min="0" max="4094"></td>
+            <td class="dhcp-cell">
+                <input type="checkbox" class="row-dhcp" ${dhcpChecked} ${dhcpStyle}>
+            </td>
+            <td><input type="text" class="row-neighbor" value="${neighbor}"></td>
+            <td><button class="btn-remove" onclick="removerLinha(this)">Remover</button></td>
+        `;
+    }
+
+    function toggleDhcp(selectElement) {
+        const row = selectElement.closest('tr');
+        const dhcpCheckbox = row.querySelector('.row-dhcp');
+        const type = selectElement.value;
+
+        if (type === 'LAN') {
+            dhcpCheckbox.style.opacity = '1';
+            dhcpCheckbox.style.pointerEvents = 'auto';
+        } else {
+            dhcpCheckbox.checked = false;
+            dhcpCheckbox.style.opacity = '0.5';
+            dhcpCheckbox.style.pointerEvents = 'none';
+        }
+    }
+
+    function removerLinha(button) {
+        const row = button.parentNode.parentNode;
+        row.parentNode.removeChild(row);
+    }
+    
+    // Função para Copiar o Conteúdo
+    function copyConfig(button) {
+        const configBlock = button.nextElementSibling;
+        const configText = configBlock.innerText;
+
+        navigator.clipboard.writeText(configText).then(() => {
+            button.innerText = 'Copiado!';
+            setTimeout(() => {
+                button.innerText = 'Copiar Script';
+            }, 2000);
+        }).catch(err => {
+            console.error('Falha ao copiar:', err);
+            alert('Falha ao copiar o texto. Tente novamente.');
+        });
+    }
+
+
+    // =======================================================================
+    // GERADOR PRINCIPAL (V5.9 - Masquerade Corrigido Borda)
+    // =======================================================================
+
+    function gerarConfiguracao() {
+        const protocolo = document.getElementById('protocolo').value;
+        const routerIds = routerIdsInput.value.split(',').map(id => id.trim()).filter(id => id !== '');
+        const switchRouterPorts = document.getElementById('switch_router_ports').value.split(',').map(p => p.trim()).filter(p => p !== '');
+        const switchLanPorts = document.getElementById('switch_lan_ports').value.split(',').map(p => p.trim()).filter(p => p !== '');
+
+        const routerConfigs = {};
+        const activeVlans = new Set();
+        const lanVlansMap = {}; 
+        
+        let rb01_uplink_ip = null;
+        const dstNatRules = [];
+        
+        // 1. Coletar Dados e Mapear 
+        routerIds.forEach(id => {
+            const isBorda = id === routerIds[0];
+            routerConfigs[id] = {
+                ips: [],
+                vlan_configs: [],
+                dhcp_interfaces: [],
+                ospf_networks: [],
+                static_routes: [],
+                router_id: `10.255.255.${routerIds.indexOf(id) + 1}`,
+                uplink_gw: null,
+                neighbor_links: {}, 
+                local_networks: [],
+                link_ip: null,
+                // Armazena a interface de saída para o NAT/Internet
+                out_interface: null,
+                has_lan: false
+            };
+            
+            const rows = document.querySelectorAll(`#table-${id} tbody tr`);
+            rows.forEach(row => {
+                const type = row.querySelector('.row-type').value;
+                const interfaceBase = row.querySelector('.row-interface-base').value.trim();
+                const ipNetwork = row.querySelector('.row-ip-network').value.trim();
+                const vlan = parseInt(row.querySelector('.row-vlan').value);
+                const neighbor = row.querySelector('.row-neighbor').value.trim();
+                const createDhcp = row.querySelector('.row-dhcp')?.checked || false;
+                const ipAddress = ipNetwork.includes('/') ? ipNetwork : `${ipNetwork}/${getMask(ipNetwork)}`;
+                
+                const finalInterfaceName = vlan > 0 ? `${interfaceBase}.${vlan}` : interfaceBase;
+                const config = routerConfigs[id];
+                
+                // Configuração de VLAN
+                if (vlan > 0) {
+                    activeVlans.add(vlan);
+                    config.vlan_configs.push({ vlan_id: vlan, name: finalInterfaceName, base_interface: interfaceBase, comment: `${type} VLAN ${vlan}` });
+                    if (type === 'LAN') { if (!lanVlansMap[vlan]) lanVlansMap[vlan] = []; lanVlansMap[vlan].push(ipNetwork); }
+                }
+                
+                // Adiciona o Endereço IP 
+                config.ips.push({ address: ipAddress, interface: finalInterfaceName, comment: type });
+                
+                // Armazena interfaces para instrução DHCP Wizard e marca que tem LAN
+                if (type === 'LAN') {
+                    config.has_lan = true;
+                    if (createDhcp) {
+                        config.dhcp_interfaces.push(finalInterfaceName);
+                    }
+                }
+                
+                // Armazena informações de Roteamento e Link
+                if (type === 'LINK') {
+                    config.ospf_networks.push(ipNetwork);
+                    if (neighbor.toUpperCase().includes('RB')) {
+                       config.link_ip = ipAddress.split('/')[0];
+                    }
+                    const neighborId = neighbor.toUpperCase().replace(/[^A-Z0-9-]/g, '');
+                    
+                    if (ipNetwork.includes('/30')) {
+                        const myIpOctet = parseInt(ipNetwork.split('/')[0].split('.').pop());
+                        let ipVizinho = '';
+                        const network = getNetworkAddress(ipNetwork);
+                        const netOctet = parseInt(network.split('.').pop());
+                        
+                        // Lógica para encontrar o IP do vizinho no link /30 (Vizinho é o outro host do segmento)
+                        if (myIpOctet === netOctet + 1) { 
+                           ipVizinho = getIp(ipNetwork, 1); 
+                        } else if (myIpOctet === netOctet + 2) { 
+                           ipVizinho = getIp(ipNetwork, -1); 
+                        }
+                        
+                        // Se o LINK for para o roteador de Borda, esta é a interface de saída para o NAT (para RBs internos)
+                        if (neighborId === routerIds[0] && !isBorda) {
+                           config.out_interface = finalInterfaceName;
+                        }
+                        
+                        config.neighbor_links[neighborId] = ipVizinho;
+                    }
+                } else if (type === 'LAN') {
+                    const networkAddress = getNetworkAddress(ipAddress) + '/' + getMask(ipAddress); 
+
+                    config.ospf_networks.push(ipNetwork); 
+                    config.local_networks.push(networkAddress);
+                } else if (type === 'UPLINK') {
+                    config.uplink_gw = neighbor;
+                    rb01_uplink_ip = ipAddress.split('/')[0];
+                    
+                    // Se for UPLINK (RB-01), esta é a interface de saída para o NAT
+                    if (isBorda) {
+                       config.out_interface = finalInterfaceName;
+                    }
+                }
+            });
+        });
+
+        // 2. Gerar Roteamento Estático/OSPF e DST-NAT
+        routerIds.forEach((id, index) => {
+            const config = routerConfigs[id];
+            
+            // Lógica de Roteamento
+            if (protocolo === 'static') {
+                if (index === 0) { // RB-01 (Router de Borda)
+                    if (config.uplink_gw) { 
+                        config.static_routes.push({ dst: '0.0.0.0/0', gateway: config.uplink_gw, comment: 'ROTA DEFAULT P/ INTERNET' }); 
+                    }
+                    
+                    // Rotas de volta para todas as LANs
+                    routerIds.forEach(remoteRouterId => {
+                        if (remoteRouterId === id) return; // Não adiciona rota para si mesmo
+
+                        // Tenta obter o IP do vizinho no link que conecta RB-01 a remoteRouterId
+                        const nextHop = routerConfigs[id].neighbor_links[remoteRouterId]; 
+                        
+                        if (nextHop) {
+                            routerConfigs[remoteRouterId].local_networks.forEach(lan => {
+                                config.static_routes.push({ dst: lan, gateway: nextHop, comment: `ROTA VOLTA P/ ${remoteRouterId} (LAN ${lan})` }); 
+                            });
+                        }
+                    });
+                } else { 
+                    // Roteadores internos (RB-02, RB-03, ...)
+                    let nextHop = null;
+                    
+                    // O Next-Hop para 0.0.0.0/0 é o IP do RB-01 no link (se o link for para o RB-01)
+                    const rb01Id = routerIds[0];
+                    nextHop = config.neighbor_links[rb01Id]; 
+
+                    if (nextHop) {
+                        config.static_routes.push({ dst: '0.0.0.0/0', gateway: nextHop, comment: `ROTA DEFAULT P/ ${rb01Id} via ${nextHop}` });
+                    } else {
+                         config.static_routes.push({ dst: '0.0.0.0/0', gateway: 'AJUSTAR_MANUALMENTE', comment: `⚠️ ROTA DEFAULT MANUAL NECESSARIA (Next-hop P/ ${rb01Id} não encontrado!)` });
+                    }
+                }
+            }
+            
+            // Lógica DST-NAT (apenas no RB-01)
+            if (index > 0 && rb01_uplink_ip) {
+                 const ipLinkToBorda = config.link_ip; // O IP do RB interno no link com o RB-01
+                 if (ipLinkToBorda) {
+                    const publicPort = 8291 + index; // Ex: RB-02 = 8292, RB-03 = 8293
+                    
+                    dstNatRules.push({
+                        dst_address: rb01_uplink_ip,
+                        dst_port: publicPort,
+                        to_address: ipLinkToBorda,
+                        to_port: 8291,
+                        router_id: id,
+                        comment: `DST-NAT P/ ${id} (WinBox ${publicPort})`
+                    });
+                 }
+            }
+        });
+
+
+        // 3. Montar a Configuração
+        let outputHTML = `<h2>Comandos Gerados (${protocolo.toUpperCase()})</h2>`;
+        
+        // Configuração do Switch Cisco
+        let tempSwitchConfig = `
+### CONFIGURAÇÃO DO SWITCH CISCO ###
+enable
+configure terminal
+
+! 1. Criação das VLANs ativas (L2)
+`;
+        if (activeVlans.size === 0) {
+             tempSwitchConfig += `! Nenhuma VLAN > 0 detectada nos roteadores. Configuração do Switch será L2 plano.\n`;
+        } else {
+            activeVlans.forEach(vlanId => {
+                tempSwitchConfig += `vlan ${vlanId}\n name VLAN_${vlanId}_LAN\nexit\n`;
+            });
+        }
+        
+        tempSwitchConfig += `
+! 2. Configuração das Portas TRUNK (Conectam aos Roteadores: ${switchRouterPorts.join(', ')})
+interface range ${switchRouterPorts.join(',')}
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk allowed vlan add ${Array.from(activeVlans).join(',')}
+ no shutdown
+exit
+! 3. Configuração das Portas ACCESS (Conectam aos PCs/Hosts: ${switchLanPorts.join(', ')})
+`;
+        const lanVlanIds = Object.keys(lanVlansMap).map(v => parseInt(v));
+        if (lanVlanIds.length > 0) {
+            const primaryAccessVlan = lanVlanIds[0];
+            tempSwitchConfig += `
+interface range ${switchLanPorts.join(',')}
+ switchport mode access
+ switchport access vlan ${primaryAccessVlan}
+ no shutdown
+exit
+`;
+        } else {
+             tempSwitchConfig += `! Nenhuma porta ACCESS foi configurada.\n`;
+        }
+        tempSwitchConfig += `\nend\nwrite memory\n`;
+        
+        outputHTML += `
+            <div class="device-config">
+                <h3>1. Configuração do Switch Cisco (L2/L3)</h3>
+                <button class="btn-copy" onclick="copyConfig(this)">Copiar Script</button>
+                <pre id="config-cisco">${tempSwitchConfig.trim()}</pre>
+            </div>
+        `;
+
+        routerIds.forEach((routerId, index) => {
+            const config = routerConfigs[routerId];
+            let vlanConfig = '/interface vlan\n';
+            let ipConfig = '/ip address\n';
+            let roteamentoConfig = '';
+            let natConfig = '';
+            let dhcpInstructions = '';
+            
+            // 1. VLANs
+            config.vlan_configs.forEach(vlan => { vlanConfig += `add name=${vlan.name} interface=${vlan.base_interface} vlan-id=${vlan.vlan_id} comment="${vlan.comment}"\n`; });
+            
+            // 2. IPs
+            config.ips.forEach(ip => { ipConfig += `add address=${ip.address} interface=${ip.interface} comment="${ip.comment}"\n`; });
+            
+            // 3. Roteamento
+            roteamentoConfig = `! 3. Roteamento (${protocolo.toUpperCase()})\n`;
+            if (protocolo === 'ospf') {
+                let ospfNetConfig = '/routing ospf network\n';
+                let ospfInstanceConfig = `/routing ospf instance set [ find default=yes ] router-id=${config.router_id}\n/routing ospf area add name=area_0 area-id=0.0.0.0\n`;
+                config.ospf_networks.forEach(network => { ospfNetConfig += `add network=${network} area=area_0\n`; });
+                roteamentoConfig += ospfInstanceConfig + ospfNetConfig;
+                if (index === 0 && config.uplink_gw) { roteamentoConfig += `/routing ospf instance set [ find default=yes ] distribute-default=always-as-type-1\n`; }
+            } else { 
+                roteamentoConfig += `/ip route\n`;
+                const uniqueRoutes = new Set();
+                config.static_routes.forEach(route => {
+                    const key = route.dst + route.gateway;
+                    if (!uniqueRoutes.has(key)) {
+                        roteamentoConfig += `add dst-address=${route.dst} gateway=${route.gateway} comment="${route.comment}"\n`;
+                        uniqueRoutes.add(key);
+                    }
+                });
+            }
+            roteamentoConfig += '\n';
+            
+            // 4. Firewall e NAT
+            natConfig += `! 4. Firewall Básico e NAT\n/ip firewall nat\n`;
+            
+            // --- NOVA LÓGICA DE SRC-NAT (Masquerade) ---
+            let shouldGenerateSrcNat = false;
+
+            // 1. Roteador de BORDA (RB-01, index 0): Se tem UPLINK, precisa de NAT para *todo* o tráfego de saída (incluindo o das LANs dos RBs internos).
+            if (index === 0 && config.out_interface) {
+                shouldGenerateSrcNat = true;
+            } 
+            
+            // 2. Roteadores INTERNOS (index > 0): Se tem LAN, precisa de NAT na interface de LINK/UPLINK para o tráfego daquela LAN.
+            if (index > 0 && config.has_lan && config.out_interface) {
+                shouldGenerateSrcNat = true;
+            }
+            
+            if (shouldGenerateSrcNat) {
+                 // Aplica Masquerade na interface de saída (UPLINK para RB-01, LINK para os demais que têm LAN)
+                 natConfig += `add chain=srcnat action=masquerade comment="NAT_OUTBOUND_LAN_TO_UPLINK" out-interface=${config.out_interface}\n`;
+            } else {
+                 natConfig += '!\n'; 
+            }
+            // --- FIM NOVA LÓGICA DE SRC-NAT ---
+
+
+            // DST-NAT (apenas no RB-01 - index 0)
+            if (index === 0 && dstNatRules.length > 0) {
+                dstNatRules.forEach(rule => {
+                    natConfig += `add chain=dstnat action=dst-nat to-addresses=${rule.to_address} to-ports=${rule.to_port} protocol=tcp dst-address=${rb01_uplink_ip} dst-port=${rule.dst_port} comment="${rule.comment}"\n`;
+                });
+            }
+
+            // Firewall Filter
+            natConfig += '\n/ip firewall filter\n';
+            natConfig += `add chain=input protocol=icmp action=accept comment="Permitir_Ping_no_Roteador"\n`;
+            natConfig += `add chain=forward connection-state=new action=accept comment="Permitir_Encaminhamento"\n`;
+            
+            // Regras de acesso Winbox:
+            if (index === 0) {
+                 // Permite WinBox no próprio RB-01 via WAN
+                 natConfig += `add chain=input protocol=tcp dst-port=8291 action=accept comment="Permitir_Winbox_no_RB-01"\n`;
+                 // Permite acesso às portas de DST-NAT (WinBox dos RBs internos)
+                 dstNatRules.forEach(rule => {
+                     natConfig += `add chain=input protocol=tcp dst-port=${rule.dst_port} action=accept comment="Permitir_Winbox_p/ ${rule.router_id} (Porta ${rule.dst_port})"\n`;
+                 });
+            } else {
+                 // Permite WinBox nos roteadores internos através da sua interface de LINK (para o RB-01)
+                 const linkInterface = config.out_interface; 
+                 if (linkInterface) {
+                    natConfig += `add chain=input in-interface=${linkInterface} protocol=tcp dst-port=8291 action=accept comment="Permitir_Winbox_dos_vizinhos"\n`;
+                 }
+            }
+            natConfig += '\n';
+            
+            // 5. Instruções e Comando DHCP Wizard (ÚLTIMA LINHA)
+            if (config.dhcp_interfaces.length > 0) {
+                dhcpInstructions += `! 5. COMANDO DHCP WIZARD (INTERATIVO)\n`;
+                dhcpInstructions += `! O comando abaixo será o ÚLTIMO A SER EXECUTADO no seu terminal.\n`;
+                dhcpInstructions += `! Ele é INTERATIVO e PARARÁ o script, esperando a interface (Ex: ${config.dhcp_interfaces[0]}) e o restante da config.\n`;
+                dhcpInstructions += `/ip dhcp-server setup\n`;
+            } else {
+                dhcpInstructions += `! 5. DHCP SERVER - NENHUM SERVIDOR DHCP FOI SELECIONADO PARA ESTE ROTEADOR.\n`;
+            }
+
+
+            // Montagem da Configuração Final (Ordem: VLAN -> IP -> Roteamento -> NAT/Filter -> DHCP)
+            const finalConfig = `
+/system identity set name="${routerId}"
+
+! 1. Configuração de VLANs
+${vlanConfig}
+
+! 2. Endereçamento IP
+${ipConfig}
+
+${roteamentoConfig}
+
+${natConfig}
+
+${dhcpInstructions}
+`;
+            
+            outputHTML += `
+                <div class="device-config">
+                    <h3>Configuração ${routerId}</h3>
+                    <button class="btn-copy" onclick="copyConfig(this)">Copiar Script</button>
+                    <pre id="config-${routerId}">${finalConfig.trim()}</pre>
+                </div>
+            `;
+        });
+        
+        document.getElementById('output').innerHTML = outputHTML;
+    }
+
+    // Inicialização ao carregar a página
+    document.addEventListener('DOMContentLoaded', popularTabelas);
+</script>
+
+</body>
+</html>
